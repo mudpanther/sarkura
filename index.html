@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarkura Teriyaki - Authentic Japanese Cuisine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .logo p {
+            font-size: 1.1rem;
+            color: #ecf0f1;
+            font-style: italic;
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-info p {
+            margin: 0.25rem 0;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: #34495e;
+            padding: 1rem 0;
+            border-bottom: 3px solid #e74c3c;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background: #e74c3c;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23d4353a" width="1200" height="600"/><path fill="%23fff" fill-opacity="0.1" d="M0 300c100-50 200-100 400-80 200 20 400 60 800 0v280H0z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Menu Sections */
+        .menu-section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-section h3 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 0.5rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .menu-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #e74c3c;
+        }
+
+        .menu-item h4 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .menu-item p {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Special styling for bento boxes */
+        .bento-item {
+            background: linear-gradient(135deg, #fff5f5 0%, #f8f9fa 100%);
+            border: 2px solid #e74c3c;
+        }
+
+        /* Specialty rolls highlighting */
+        .specialty-item {
+            background: linear-gradient(135deg, #f0f8ff 0%, #f8f9fa 100%);
+            border: 2px solid #3498db;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-info {
+                text-align: center;
+                margin-top: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation for menu items */
+        .menu-item {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-item:nth-child(2) { animation-delay: 0.2s; }
+        .menu-item:nth-child(3) { animation-delay: 0.3s; }
+        .menu-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🌸 SARKURA TERIYAKI</h1>
+                    <p>Authentic Japanese Cuisine</p>
+                </div>
+                <div class="contact-info">
+                    <p>📍 28 N Main St, New City, NY 10956</p>
+                    <p>📞 (845) 709-6669</p>
+                    <p>🕒 Mon-Sat: 11AM - 9:45PM | Sun: 11AM - 9PM</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#teriyaki">Teriyaki</a></li>
+                <li><a href="#bento">Bento Boxes</a></li>
+                <li><a href="#sushi">Sushi Rolls</a></li>
+                <li><a href="#sides">Sides</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Experience Authentic Japanese Flavors</h2>
+            <p>A relaxed Japanese restaurant serving fresh ingredients and traditional recipes. Don't miss our famous <strong>2 for $7 sushi special</strong>!</p>
+            <a href="#teriyaki" class="cta-button">View Our Menu</a>
+        </div>
+    </section>
+
+    <!-- Special Offer Banner -->
+    <section style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; padding: 1.5rem 0; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <div class="container">
+            <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">🍣 SPECIAL OFFER 🍣</h3>
+            <p style="font-size: 1.3rem; font-weight: bold; margin: 0;">2 Sushi Rolls for just $7!</p>
+            <p style="font-size: 1rem; margin: 0.5rem 0 0 0; opacity: 0.9;">Choose from our selection of classic rolls</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="teriyaki" class="menu-section">
+            <h3>🍱 Teriyaki Specialties</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h4>Chicken Teriyaki <span class="price">$11.99</span></h4>
+                    <p>Tender grilled chicken glazed with our signature teriyaki sauce. Comes with mixed vegetables and your choice of white rice, fried rice, brown rice, or noodles.</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Beef Teriyaki <span class="price">$12.99</span></h4>
+                    <p>Premium beef with mushrooms and mixed vegetables. Served with your choice of white rice, fried rice, brown rice, or noodles.</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Shrimp Teriyaki <span class="price">$12.99</span></h4>
+                    <p>Fresh shrimp with mushrooms and mixed vegetables. Comes with your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Salmon Teriyaki <span class="price">$16.99</span></h4>
+                    <p>Fresh Atlantic salmon grilled to perfection with mixed vegetables and your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Chicken & Shrimp Combo <span class="price">$13.99</span></h4>
+                    <p>Best of both worlds! Chicken and shrimp teriyaki with mixed vegetables and your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Beef & Shrimp Combo <span class="price">$14.99</span></h4>
+                    <p>Beef and shrimp with mushrooms and mixed vegetables. Served with your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Triple Combo <span class="price">$15.99</span></h4>
+                    <p>Beef, chicken, and shrimp teriyaki with mixed vegetables and your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Vegetable & Tofu Teriyaki <span class="price">$11.99</span></h4>
+                    <p>Fresh mixed vegetables and tofu in teriyaki sauce. A delicious vegetarian option with rice or noodles.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="bento" class="menu-section">
+            <h3>🍱 Teriyaki Bento Boxes</h3>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem; color: #6c757d;">Complete meals with teriyaki, mixed vegetables, 4-piece California roll, and your choice of rice or noodles</p>
+            <div class="menu-grid">
+                <div class="menu-item bento-item">
+                    <h4>Bento Chicken <span class="price">$14.99</span></h4>
+                    <p>Chicken teriyaki bento with mixed vegetables, California roll, and your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item bento-item">
+                    <h4>Bento Beef <span class="price">$15.99</span></h4>
+                    <p>Beef teriyaki bento with mixed vegetables, California roll, and your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item bento-item">
+                    <h4>Bento Shrimp <span class="price">$15.99</span></h4>
+                    <p>Shrimp teriyaki bento with mixed vegetables, California roll, and your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item bento-item">
+                    <h4>Bento Salmon <span class="price">$18.99</span></h4>
+                    <p>Salmon teriyaki bento with mixed vegetables, California roll, and your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item bento-item">
+                    <h4>Bento Chicken & Shrimp <span class="price">$15.99</span></h4>
+                    <p>Chicken and shrimp bento with mixed vegetables, California roll, and your choice of rice or noodles.</p>
+                </div>
+                <div class="menu-item bento-item">
+                    <h4>Bento Tofu & Vegetables <span class="price">$14.99</span></h4>
+                    <p>Vegetarian bento with tofu, mixed vegetables, California roll, and your choice of rice or noodles.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sushi" class="menu-section">
+            <h3>🍣 Sushi Rolls</h3>
+            <div style="background: linear-gradient(135deg, #fff5f5, #ffe6e6); border: 2px solid #e74c3c; border-radius: 10px; padding: 1rem; margin-bottom: 2rem; text-align: center;">
+                <h4 style="color: #e74c3c; margin-bottom: 0.5rem; font-size: 1.3rem;">🎯 SPECIAL DEAL: 2 for $7!</h4>
+                <p style="margin: 0; font-weight: bold; color: #2c3e50;">Mix and match any two classic rolls for just $7</p>
+            </div>
+            
+            <h4 style="font-size: 1.5rem; color: #2c3e50; margin: 2rem 0 1rem 0;">Classic Rolls</h4>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h4>California Roll (8pcs) <span class="price">$6.99</span></h4>
+                    <p>Crab, avocado, and cucumber</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Spicy Tuna Roll (8pcs) <span class="price">$6.99</span></h4>
+                    <p>Fresh tuna with spicy mayo</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Philadelphia Roll (8pcs) <span class="price">$6.99</span></h4>
+                    <p>Salmon, avocado, and cream cheese</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Shrimp Tempura Roll (6pcs) <span class="price">$6.99</span></h4>
+                    <p>Crispy shrimp tempura with spicy mayo and eel sauce</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Boston Roll (8pcs) <span class="price">$6.99</span></h4>
+                    <p>Shrimp, avocado, and cucumber</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Alaskan Roll (8pcs) <span class="price">$6.99</span></h4>
+                    <p>Salmon, avocado, and cucumber</p>
+                </div>
+            </div>
+
+            <h4 style="font-size: 1.5rem; color: #2c3e50; margin: 2rem 0 1rem 0;">Specialty Rolls</h4>
+            <div class="menu-grid">
+                <div class="menu-item specialty-item">
+                    <h4>Rainbow Roll (8pcs) <span class="price">$11.99</span></h4>
+                    <p>Crab, avocado, and cucumber topped with assorted fish and shrimp</p>
+                </div>
+                <div class="menu-item specialty-item">
+                    <h4>Volcano Roll (8pcs) <span class="price">$11.99</span></h4>
+                    <p>Shrimp tempura and avocado topped with spicy tuna, fish egg, spicy mayo, and eel sauce</p>
+                </div>
+                <div class="menu-item specialty-item">
+                    <h4>Green Dragon Roll (8pcs) <span class="price">$11.99</span></h4>
+                    <p>Eel and cucumber topped with avocado, fish eggs, and eel sauce</p>
+                </div>
+                <div class="menu-item specialty-item">
+                    <h4>Godzilla Roll (8pcs) <span class="price">$11.99</span></h4>
+                    <p>Spicy tuna topped with avocado and fish eggs</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sides" class="menu-section">
+            <h3>🥢 Side Orders & Extras</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h4>Edamame <span class="price">$5.99</span></h4>
+                    <p>Steamed and salted young soybeans</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Seaweed Salad <span class="price">$3.99</span></h4>
+                    <p>Fresh wakame seaweed salad</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Fried Chicken Dumplings (6pcs) <span class="price">$5.99</span></h4>
+                    <p>Pan-fried pork and vegetable dumplings</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Shrimp Tempura (3pcs) <span class="price">$4.99</span></h4>
+                    <p>Lightly battered and fried shrimp</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Japanese Spring Rolls (2pcs) <span class="price">$4.99</span></h4>
+                    <p>Crispy vegetable spring rolls</p>
+                </div>
+                <div class="menu-item">
+                    <h4>Cheese Wontons (6pcs) <span class="price">$5.99</span></h4>
+                    <p>Crispy wontons filled with cream cheese</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>📍 Location</h4>
+                    <p>28 N Main St</p>
+                    <p>New City, NY 10956</p>
+                </div>
+                <div class="footer-section">
+                    <h4>📞 Contact</h4>
+                    <p>Phone: (845) 709-6669</p>
+                    <p>Walk-ins Welcome!</p>
+                </div>
+                <div class="footer-section">
+                    <h4>🕒 Hours</h4>
+                    <p>Mon-Sat: 11:00 AM - 9:45 PM</p>
+                    <p>Sunday: 11:00 AM - 9:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4>🚗 Services</h4>
+                    <p>Dine-In • Takeout</p>
+                    <p>High Chairs Available</p>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #34495e;">
+                © 2024 SARKURA TERIYAKI - 28 N Main St, New City, NY 10956. All rights reserved. | Fresh ingredients, authentic flavors, exceptional service.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add animation to menu items on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
